@@ -34,7 +34,7 @@ PAGE = """
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Users</title>
 <style>body{font-family:Arial;max-width:600px;margin:40px auto}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}</style></head>
-<body><h1>Danh sách users - version 2</h1>
+<body><h1>Danh sách users - version 2wueiuqw</h1>
 <table><tr><th>ID</th><th>Name</th></tr>
 {% for u in users %}<tr><td>{{ u[0] }}</td><td>{{ u[1] }}</td></tr>{% endfor %}
 </table></body></html>
