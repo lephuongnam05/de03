@@ -4,12 +4,12 @@ from flask import Flask, render_template_string
 app = Flask(__name__)
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-if DATABASE_URL:                      # Docker / Render Postgres
+if DATABASE_URL:                      
     import psycopg2
     def get_conn():
         return psycopg2.connect(DATABASE_URL)
     ID_COL = "SERIAL PRIMARY KEY"
-else:                                 # chạy local, không cần cài DB
+else:                                
     import sqlite3
     def get_conn():
         return sqlite3.connect("users.db")
@@ -34,7 +34,7 @@ PAGE = """
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Users</title>
 <style>body{font-family:Arial;max-width:600px;margin:40px auto}
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:left}</style></head>
-<body><h1>Danh sách users - version 1</h1>
+<body><h1>Danh sách users - version 2</h1>
 <table><tr><th>ID</th><th>Name</th></tr>
 {% for u in users %}<tr><td>{{ u[0] }}</td><td>{{ u[1] }}</td></tr>{% endfor %}
 </table></body></html>
