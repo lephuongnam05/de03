@@ -1,0 +1,26 @@
+services:
+  web:
+    image: ghcr.io/lephuongnam05/de03:latest
+    ports:
+      - "8080:8000"
+    environment:
+      DATABASE_URL: postgresql://postgres:rootpass@db:5432/usersdb
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: rootpass
+      POSTGRES_DB: usersdb
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d usersdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pg_data:
